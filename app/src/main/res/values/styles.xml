@@ -1,0 +1,36 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Base application theme. -->
+    <style name="AppTheme" parent="Theme.Material3.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="colorSecondaryContainer">@color/colorPrimaryLight</item>
+        <item name="colorSurface">@color/colorPrimary</item>
+        <item name="colorControlNormal">@color/white</item>
+        <item name="android:colorBackground">@color/white</item>
+        <item name="toolbarStyle">@style/myToolbar</item>
+    </style>
+
+    <style name="myToolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextColor">@color/white</item>
+        <item name="titleCentered">true</item>
+        <item name="navigationIconTint">@color/white</item>
+        <item name="popupMenuBackground">@color/white</item>
+    </style>
+
+    <style name="ProgressBarStyle">
+        <item name="colorAccent">@color/white</item>
+        <item name="android:indeterminateTint">@color/white</item>
+    </style>
+
+    <style name="ProgressBarStyleRecycler">
+        <item name="colorAccent">@color/white</item>
+    </style>
+
+    <style name="Loading">
+        <item name="colorAccent">@color/white</item>
+    </style>
+
+</resources>

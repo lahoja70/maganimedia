@@ -1,0 +1,9 @@
+﻿*.aab
+*.apk
+*.zip
+*.pdf
+local.properties
+.gradle/
+build/
+app/build/
+app/release/

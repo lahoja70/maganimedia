@@ -1,0 +1,95 @@
+<resources>
+    <string name="app_name">Maganimedia</string>
+    <string name="image">image</string>
+    <string name="navigation_drawer_open" />
+    <string name="navigation_drawer_close" />
+
+    <string name="nav_title_item1">Home</string>
+    <string name="web_link_home">https://maganimedia.blogspot.com/?m=0</string>
+
+    <string name="nav_title_item2">Anime</string>
+    <string name="web_link_item2">https://maganimedia.blogspot.com/search/label/ANIME?m=0</string>
+
+    <string name="nav_title_item3">Manga</string>
+    <string name="web_link_item3">https://maganimedia.blogspot.com/search/label/Manga?m=0</string>
+
+    <string name="nav_title_item4">Movies</string>
+    <string name="web_link_item4">https://maganimedia.blogspot.com/search/label/Peliculas?m=0</string>
+
+    <string name="title_communicate">Communicate</string>
+    <string name="nav_title_item5">Rate App</string>
+    <string name="nav_title_item6">Share App</string>
+    <string name="nav_title_item7">Privacy Policy</string>
+    <string name="nav_title_item8">About Us</string>
+    <string name="nav_title_item9">Exit</string>
+
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="about_us_developer">Developer</string>
+    <string name="about_us_developer_name">Eden Silvestre</string>
+    <string name="about_us_email">Email</string>
+    <string name="about_us_email_text">edenalbertosilvestre@gmail.com</string>
+    <string name="about_us_contact">Phone</string>
+    <string name="about_us_contact_text">+18134028053</string>
+    <string name="about_us_website">Website</string>
+    <string name="about_us_website_text">https://xpostersocial.com</string>
+    <string name="about">About Us</string>
+    <string name="about_description">Maganimedia app Newspaper — the ultimate digital news hub and interactive magazine dedicated to the worlds of anime, manga, 3D animation, and video games!.\n\nWhether you are a lifelong otaku, an avid manga reader, a 3D animation enthusiast, or a passionate gamer, Maganimedia brings the entire entertainment industry straight to your pocket. Stay ahead of the curve with breaking news, honest reviews, deep-dive editorials, and curated features designed for true fans of pop culture and digital art.</string>
+
+    <string name="sure_quit">Are you sure you want to quit?</string>
+    <string name="exit">Exit</string>
+    <string name="cancel">Cancel</string>
+    <string name="no_internet_connection">No Internet Connection</string>
+    <string name="retry">Retry</string>
+
+    <!-- Language / Translation -->
+    <string name="lang_dialog_title">Translate to English?</string>
+    <string name="lang_dialog_message">We detected that your device language is English. Would you like to view Maganimedia translated into English?</string>
+    <string name="lang_dialog_positive">Translate to English</string>
+    <string name="lang_dialog_negative">Keep in Spanish</string>
+    <string name="nav_title_language">Language: English / Español</string>
+    <string name="lang_select_title">Select Language</string>
+    <string name="lang_spanish">Spanish (Original)</string>
+    <string name="lang_english">English (Translated)</string>
+
+    <!-- Native RSS Blogger-style UI -->
+    <string name="tab_home">Home</string>
+    <string name="tab_anime">Anime</string>
+    <string name="tab_manga">Manga</string>
+    <string name="tab_movies">News</string>
+    <string name="search_hint">Search Maganimedia…</string>
+    <string name="btn_see_or_read">SEE OR READ</string>
+    <string name="intro_title">MAGANIMEDIA ANIME &amp; MANGA</string>
+    <string name="intro_description">Anime news and reviews, online manga, movies and series. New episodes, releases and highlights straight from the official Maganimedia feed.</string>
+    <string name="section_favorites">Favorite Anime and Manga</string>
+    <string name="section_featured">FEATURED</string>
+    <string name="section_featured_sub">Anime, Manga, OVAs, Movies and News</string>
+    <string name="section_latest">LATEST POSTS</string>
+    <string name="section_latest_sub">We update our latest posts</string>
+    <string name="section_comments">RECENT COMMENTS</string>
+    <string name="section_comments_sub">What people are saying</string>
+    <string name="no_comments_yet">No comments posted yet.</string>
+    <string name="no_comments_count">No comments</string>
+    <string name="comments_count_format">%1$d comments</string>
+    <string name="one_comment">1 comment</string>
+    <string name="section_categories">Categories</string>
+    <string name="section_popular">Popular Entries</string>
+    <string name="section_related">Related Posts</string>
+    <string name="section_related_sub">Matched by this post\'s tags</string>
+    <string name="btn_back">Back</string>
+    <string name="btn_share">Share</string>
+    <string name="btn_copy_link">Copy link</string>
+    <string name="btn_open_browser">Open on web</string>
+    <string name="btn_translate_post">View translated to English</string>
+    <string name="link_copied">Link copied</string>
+    <string name="empty_posts">No posts found for this section.</string>
+    <string name="error_loading_feed">Could not load RSS feed.</string>
+    <string name="prev_page">Previous</string>
+    <string name="next_page">Next</string>
+    <string name="footer_about">About</string>
+    <string name="footer_privacy">Privacy</string>
+    <string name="footer_web">Web Blog</string>
+    <string name="notif_channel_name">New Posts</string>
+    <string name="notif_channel_desc">Alerts when a new post is published on Maganimedia</string>
+    <string name="notif_new_post_prefix">New post on Maganimedia</string>
+</resources>
