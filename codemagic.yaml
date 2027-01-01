@@ -17,7 +17,7 @@ workflows:
           set -e
           echo "$CM_KEYSTORE_BASE64" | base64 --decode > /tmp/maganimedia-app.keystore
           ls -lh /tmp/maganimedia-app.keystore
-      - name: Build Android App Bundle (AAB)
+      - name: Build Android Package (APK)
         script: |
           set -e
           chmod +x gradlew
