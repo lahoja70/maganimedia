@@ -47,21 +47,21 @@
             android:textAlignment="center"
             android:textSize="26sp" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnRetry"
             android:layout_width="140dp"
             android:layout_height="55dp"
             android:layout_below="@id/txtNoConnection"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="60dp"
-            android:background="@color/colorPrimary"
+            android:backgroundTint="@color/colorPrimary"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:foreground="?android:attr/selectableItemBackground"
             android:longClickable="true"
-            android:text="Retry"
-            android:textColor="#ffffff"
+            android:text="@string/retry"
+            android:textColor="@color/white"
             android:textSize="22sp" />
 
     </RelativeLayout>
