@@ -4,7 +4,7 @@ workflows:
     max_build_duration: 60
     environment:
       groups:
-        - android_signing # Crea este grupo en Codemagic con las variables de abajo
+        - maganimedia_credentials # Crea este grupo en Codemagic con las variables de abajo
       vars:
         PACKAGE_NAME: "com.edensilvestre.maganimedia"
       java: 17
