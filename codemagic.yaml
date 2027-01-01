@@ -21,13 +21,13 @@ workflows:
         script: |
           set -e
           chmod +x gradlew
-          ./gradlew bundleRelease \
+          ./gradlew assembleRelease \
             -Pandroid.injected.signing.store.file=/tmp/maganimedia-app.keystore \
             -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
     artifacts:
-      - app/build/outputs/**/*.aab
+      - app/build/outputs/**/*.apk
       - app/build/outputs/**/mapping.txt
     publishing:
       email:
