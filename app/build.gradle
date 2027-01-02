@@ -2,6 +2,13 @@ plugins {
     id 'com.android.application'
     id 'com.google.gms.google-services'
 }
+
+def storeFilePath = System.getenv("CM_KEYSTORE_PATH") ?: System.getenv("STORE_FILE")
+def storePasswordVal = System.getenv("CM_KEYSTORE_PASSWORD") ?: System.getenv("STORE_PASSWORD")
+def keyAliasVal = System.getenv("CM_KEY_ALIAS") ?: System.getenv("KEY_ALIAS")
+def keyPasswordVal = System.getenv("CM_KEY_PASSWORD") ?: System.getenv("KEY_PASSWORD")
+def hasReleaseSigning = storeFilePath && storePasswordVal && keyAliasVal && keyPasswordVal
+
 android {
     compileSdk = 36
     defaultConfig {
@@ -16,6 +23,17 @@ android {
 
     namespace 'com.edensilvestre.maganimedia'
 
+    signingConfigs {
+        if (hasReleaseSigning) {
+            release {
+                storeFile file(storeFilePath)
+                storePassword storePasswordVal
+                keyAlias keyAliasVal
+                keyPassword keyPasswordVal
+            }
+        }
+    }
+
     buildTypes {
         debug {
             minifyEnabled false
@@ -24,6 +42,9 @@ android {
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            if (hasReleaseSigning) {
+                signingConfig signingConfigs.release
+            }
         }
     }
     buildFeatures {

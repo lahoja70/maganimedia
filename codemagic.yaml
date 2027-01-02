@@ -1,0 +1,38 @@
+workflows:
+  android-release:
+    name: Maganimedia Android Release
+    max_build_duration: 60
+    environment:
+      groups:
+        - maganimedia_credentials # Crea este grupo en Codemagic con las variables de abajo
+      vars:
+        PACKAGE_NAME: "com.edensilvestre.maganimedia"
+      java: 17
+    scripts:
+      - name: Set up local.properties
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
+      - name: Decode keystore
+        script: |
+          set -e
+          echo "$CM_KEYSTORE_BASE64" | base64 --decode > /tmp/maganimedia-app.keystore
+          ls -lh /tmp/maganimedia-app.keystore
+      - name: Build Android Package (APK)
+        script: |
+          set -e
+          chmod +x gradlew
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=/tmp/maganimedia-app.keystore \
+            -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
+    artifacts:
+      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/mapping.txt
+    publishing:
+      email:
+        recipients:
+          - edenalbert1@gmail.com
+        notify:
+          success: true
+          failure: true
