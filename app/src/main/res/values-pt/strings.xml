@@ -1,0 +1,48 @@
+<resources>
+    <string name="app_name">Maganimedia</string>
+    <string name="image">image</string>
+    <string name="navigation_drawer_open" />
+    <string name="navigation_drawer_close" />
+
+    <string name="nav_title_item1">Início</string>
+    <string name="web_link_home">https://maganimedia.blogspot.com/?m=0</string>
+
+    <string name="nav_title_item2">Anime</string>
+    <string name="web_link_item2">https://maganimedia.blogspot.com/search/label/ANIME?m=0</string>
+
+    <string name="nav_title_item3">Mangá</string>
+    <string name="web_link_item3">https://maganimedia.blogspot.com/search/label/Manga?m=0</string>
+
+    <string name="nav_title_item4">Notícias</string>
+    <string name="web_link_item4">https://maganimedia.blogspot.com/search/label/News?m=0</string>
+
+    <string name="title_communicate">Comunicação</string>
+    <string name="nav_title_item5">Avaliar App</string>
+    <string name="nav_title_item6">Compartilhar App</string>
+    <string name="nav_title_item7">Política de Privacidade</string>
+    <string name="nav_title_item8">Sobre Nós</string>
+    <string name="nav_title_item9">Sair</string>
+
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+
+    <string name="about_us_developer">Desenvolvedor</string>
+    <string name="about_us_developer_name">Eden Silvestre</string>
+    <string name="about_us_email">Email</string>
+    <string name="about_us_email_text">edenalbertosilvestre@gmail.com</string>
+    <string name="about_us_contact">Telefone</string>
+    <string name="about_us_contact_text">+18134028053</string>
+    <string name="about_us_website">Site</string>
+    <string name="about_us_website_text">https://xpostersocial.com</string>
+    <string name="about">Sobre Nós</string>
+    <string name="about_description">Maganimedia app Newspaper — the ultimate digital news hub and interactive magazine dedicated to the worlds of anime, manga, 3D animation, and video games!.\n\nWhether you are a lifelong otaku, an avid manga reader, a 3D animation enthusiast, or a passionate gamer, Maganimedia brings the entire entertainment industry straight to your pocket. Stay ahead of the curve with breaking news, honest reviews, deep-dive editorials, and curated features designed for true fans of pop culture and digital art.</string>
+
+    <string name="sure_quit">Tem certeza de que deseja sair?</string>
+    <string name="exit">Sair</string>
+    <string name="cancel">Cancelar</string>
+    <string name="no_internet_connection">Sem conexão com a Internet</string>
+    <string name="retry">Tentar novamente</string>
+
+    <!-- Language / Idioma (PT / EN / ES) -->
+    <string name="nav_title_language">Idioma: PT / EN / ES</string>
+    <string name="lang_select_title">Selecionar Idioma</string>
+</resources>

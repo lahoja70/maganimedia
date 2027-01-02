@@ -10,7 +10,6 @@ import android.net.NetworkInfo;
 import android.net.Uri;
 import android.net.http.SslError;
 import android.os.Bundle;
-import android.view.KeyEvent;
 import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -32,6 +31,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.MenuHost;
 import androidx.core.view.MenuProvider;
 import androidx.fragment.app.Fragment;
@@ -46,8 +46,7 @@ import com.google.android.material.button.MaterialButton;
 
 public class WebviewFragment extends Fragment implements MenuProvider {
     public View view;
-    @SuppressLint("StaticFieldLeak")
-    public static WebView mwebView;
+    private WebView mwebView;
     private String URL;
     private ProgressBar progressBar;
     private MaterialButton btnRetry;
@@ -86,11 +85,10 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         mwebView = view.findViewById(R.id.webView_main);
         progressBar = view.findViewById(R.id.progressfb);
 
-        // Setup WebView
         mwebView.setWebViewClient(new MyBrowser());
         mwebView.setWebChromeClient(new MyChrome());
 
-        // Configure WebSettings for Desktop Mode
+        // Configure WebSettings for the responsive mobile Blogger template
         WebSettings webSettings = mwebView.getSettings();
         webSettings.setJavaScriptEnabled(true);
         webSettings.setDomStorageEnabled(true);
@@ -100,25 +98,12 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         webSettings.setBuiltInZoomControls(true);
         webSettings.setDisplayZoomControls(false);
         webSettings.setSupportZoom(true);
-        webSettings.setRenderPriority(WebSettings.RenderPriority.HIGH);
         webSettings.setDefaultTextEncodingName("utf-8");
         webSettings.setLoadsImagesAutomatically(true);
         webSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
-
-        // Set Desktop User Agent
-        String desktopUserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36";
-        webSettings.setUserAgentString(desktopUserAgent);
+        webSettings.setMediaPlaybackRequiresUserGesture(false);
 
         progressBar.setVisibility(View.VISIBLE);
-
-        // Handle back press within WebView
-        mwebView.setOnKeyListener((v, keyCode, event) -> {
-            if ((keyCode == KeyEvent.KEYCODE_BACK) && mwebView.canGoBack()) {
-                mwebView.goBack();
-                return true;
-            }
-            return false;
-        });
 
         btnRetry.setOnClickListener(v -> loadUrlWithConnectionCheck());
 
@@ -127,14 +112,20 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         return view;
     }
 
+    public boolean canGoBack() {
+        return mwebView != null && mwebView.canGoBack();
+    }
+
+    public void goBack() {
+        if (mwebView != null && mwebView.canGoBack()) {
+            mwebView.goBack();
+        }
+    }
+
     private void loadUrlWithConnectionCheck() {
         if (isNetworkAvailable()) {
             if (URL != null) {
-                // Ensure URL keeps desktop mode parameter
-                String loadUrl = URL;
-                if (loadUrl.contains("blogspot.com") && !loadUrl.contains("m=")) {
-                    loadUrl = loadUrl.contains("?") ? loadUrl + "&m=0" : loadUrl + "?m=0";
-                }
+                String loadUrl = ensureBloggerTemplateMode(URL);
                 if (getContext() != null && LocaleHelper.isTranslationActive(requireContext())) {
                     loadUrl = LocaleHelper.wrapWithTranslateUrl(loadUrl, LocaleHelper.getActiveLanguage(requireContext()));
                 }
@@ -144,6 +135,15 @@ public class WebviewFragment extends Fragment implements MenuProvider {
             mwebView.setVisibility(View.GONE);
             relativeLayout.setVisibility(View.VISIBLE);
         }
+    }
+
+    private String ensureBloggerTemplateMode(String url) {
+        if (url != null
+                && (url.contains("blogspot.com") || url.contains("maganimedia-blogspot-com.translate.goog"))
+                && !url.contains("?m=") && !url.contains("&m=")) {
+            return url.contains("?") ? url + "&m=0" : url + "?m=0";
+        }
+        return url;
     }
 
     @Override
@@ -174,10 +174,9 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         FragmentActivity activity = getActivity();
         if (activity == null) return false;
         ConnectivityManager connectivityManager = (ConnectivityManager) activity.getSystemService(Context.CONNECTIVITY_SERVICE);
-        NetworkInfo activeNetworkInfo = connectivityManager.getActiveNetworkInfo();
+        NetworkInfo activeNetworkInfo = connectivityManager != null ? connectivityManager.getActiveNetworkInfo() : null;
         return activeNetworkInfo != null && activeNetworkInfo.isConnected();
     }
-
 
     @Override
     public void onCreateMenu(@NonNull Menu menu, @NonNull MenuInflater menuInflater) {
@@ -198,20 +197,37 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         return false;
     }
 
+    @Override
+    public void onDestroyView() {
+        if (mwebView != null) {
+            mwebView.destroy();
+            mwebView = null;
+        }
+        super.onDestroyView();
+    }
+
     private class MyBrowser extends WebViewClient {
         @Override
         public void onPageStarted(WebView view, String url, Bitmap favicon) {
             super.onPageStarted(view, url, favicon);
-            progressBar.setVisibility(View.VISIBLE);
+            if (progressBar != null) {
+                progressBar.setVisibility(View.VISIBLE);
+            }
         }
 
         @Override
         public void onPageFinished(WebView view, String url) {
             super.onPageFinished(view, url);
-            progressBar.setVisibility(View.GONE);
+            if (progressBar != null) {
+                progressBar.setVisibility(View.GONE);
+            }
             isPageLoaded = true;
-            mwebView.setVisibility(View.VISIBLE);
-            relativeLayout.setVisibility(View.GONE);
+            if (mwebView != null) {
+                mwebView.setVisibility(View.VISIBLE);
+            }
+            if (relativeLayout != null) {
+                relativeLayout.setVisibility(View.GONE);
+            }
             if (getContext() != null) {
                 String lang = LocaleHelper.getActiveLanguage(requireContext());
                 view.evaluateJavascript(LocaleHelper.getHideTranslateBarJs(lang), null);
@@ -221,9 +237,8 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         @Override
         public void onReceivedError(WebView view, WebResourceRequest request, WebResourceError error) {
             super.onReceivedError(view, request, error);
-            // Only act on errors for the main page request.
             if (request.isForMainFrame()) {
-                isPageLoaded = false; // The page failed to load
+                isPageLoaded = false;
                 updateLayoutBasedOnConnection();
             }
         }
@@ -263,36 +278,60 @@ public class WebviewFragment extends Fragment implements MenuProvider {
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-            return handleUrlLoading(view, request.getUrl().toString());
+            return handleUrlLoading(view, request.getUrl().toString(), request.isForMainFrame());
         }
 
         @Override
         public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            return handleUrlLoading(view, url);
+            return handleUrlLoading(view, url, true);
         }
 
-        private boolean handleUrlLoading(WebView view, String url) {
+        private boolean handleUrlLoading(WebView view, String url, boolean isMainFrame) {
+            if (url == null) return false;
+
             if (url.startsWith("tel:") || url.startsWith("mailto:") || url.startsWith("whatsapp:")
-                    || url.startsWith("https://api.whatsapp.com") || url.startsWith("https://web.whatsapp.com")) {
+                    || url.startsWith("https://api.whatsapp.com") || url.startsWith("https://web.whatsapp.com")
+                    || (isMainFrame && (url.contains("facebook.com/sharer") || url.contains("twitter.com/intent")))) {
                 try {
-                    Intent intent = new Intent(Intent.ACTION_VIEW);
-                    intent.setData(Uri.parse(url));
+                    Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
                     startActivity(intent);
-                } catch (android.content.ActivityNotFoundException e) {
-                    // Handle case where no app can handle the intent
+                } catch (android.content.ActivityNotFoundException ignored) {
                 }
                 return true;
             }
-            // Enforce desktop mode for Blogger by rewriting ?m=1 to ?m=0
-            if (url.contains("?m=1")) {
-                url = url.replace("?m=1", "?m=0");
-                view.loadUrl(url);
-                return true;
-            } else if (url.contains("&m=1")) {
-                url = url.replace("&m=1", "&m=0");
-                view.loadUrl(url);
+
+            if (!isMainFrame) {
+                return false;
+            }
+
+            // Preserve custom Blogger responsive template (?m=0)
+            if (url.contains("?m=1") || url.contains("&m=1")) {
+                String fixed = url.replace("?m=1", "?m=0").replace("&m=1", "&m=0");
+                if (getContext() != null && LocaleHelper.isTranslationActive(requireContext())) {
+                    fixed = LocaleHelper.wrapWithTranslateUrl(fixed, LocaleHelper.getActiveLanguage(requireContext()));
+                }
+                view.loadUrl(fixed);
                 return true;
             }
+
+            // Keep selected EN/PT translation and ?m=0 responsive skin active when clicking blog links
+            if (getContext() != null && LocaleHelper.isTranslationActive(requireContext())
+                    && (url.contains("maganimedia.blogspot.com")
+                    || (url.contains("maganimedia-blogspot-com.translate.goog") && !url.contains("?m=") && !url.contains("&m=")))) {
+                String translated = LocaleHelper.wrapWithTranslateUrl(
+                        ensureBloggerTemplateMode(url),
+                        LocaleHelper.getActiveLanguage(requireContext()));
+                view.loadUrl(translated);
+                return true;
+            }
+
+            if (url.contains("maganimedia.blogspot.com")
+                    && !url.contains("/feeds/")
+                    && !url.contains("?m=") && !url.contains("&m=")) {
+                view.loadUrl(ensureBloggerTemplateMode(url));
+                return true;
+            }
+
             return false;
         }
     }
@@ -333,7 +372,7 @@ public class WebviewFragment extends Fragment implements MenuProvider {
             this.mCustomView = paramView;
             this.mOriginalSystemUiVisibility = activity.getWindow().getDecorView().getSystemUiVisibility();
             activity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE);
-            paramView.setBackgroundColor(getResources().getColor(android.R.color.black)); // Use standard black color
+            paramView.setBackgroundColor(ContextCompat.getColor(activity, android.R.color.black));
             this.mCustomViewCallback = paramCustomViewCallback;
             ((FrameLayout) activity.getWindow().getDecorView()).addView(this.mCustomView, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));

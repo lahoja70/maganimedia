@@ -13,8 +13,8 @@
     <string name="nav_title_item3">Manga</string>
     <string name="web_link_item3">https://maganimedia.blogspot.com/search/label/Manga?m=0</string>
 
-    <string name="nav_title_item4">Películas</string>
-    <string name="web_link_item4">https://maganimedia.blogspot.com/search/label/Peliculas?m=0</string>
+    <string name="nav_title_item4">Noticias</string>
+    <string name="web_link_item4">https://maganimedia.blogspot.com/search/label/News?m=0</string>
 
     <string name="title_communicate">Comunicación</string>
     <string name="nav_title_item5">Calificar App</string>
@@ -42,54 +42,7 @@
     <string name="no_internet_connection">Sin conexión a Internet</string>
     <string name="retry">Reintentar</string>
 
-    <!-- Language / Traducción -->
-    <string name="lang_dialog_title">¿Traducir al inglés?</string>
-    <string name="lang_dialog_message">Hemos detectado que el idioma de tu dispositivo es inglés. ¿Deseas ver Maganimedia traducido al inglés?</string>
-    <string name="lang_dialog_positive">Traducir al inglés</string>
-    <string name="lang_dialog_negative">Mantener en español</string>
-    <string name="nav_title_language">Idioma: Español / English</string>
+    <!-- Language / Traducción (ES / EN / PT) -->
+    <string name="nav_title_language">Idioma: ES / EN / PT</string>
     <string name="lang_select_title">Seleccionar Idioma</string>
-    <string name="lang_spanish">Español (Original)</string>
-    <string name="lang_english">English (Translated)</string>
-
-    <!-- Native RSS Blogger-style UI -->
-    <string name="tab_home">Inicio</string>
-    <string name="tab_anime">Anime</string>
-    <string name="tab_manga">Manga</string>
-    <string name="tab_movies">Noticias</string>
-    <string name="search_hint">Buscar en Maganimedia…</string>
-    <string name="btn_see_or_read">VER O LEER</string>
-    <string name="intro_title">MAGANIMEDIA ANIME Y MANGA</string>
-    <string name="intro_description">Noticias y reseñas de anime, manga online, películas y series en español. Nuevos episodios, estrenos y recomendaciones desde el feed oficial de Maganimedia.</string>
-    <string name="section_favorites">Anime y Manga Favoritos</string>
-    <string name="section_featured">DESTACADOS</string>
-    <string name="section_featured_sub">Anime, Manga, OVAs, Películas y Noticias</string>
-    <string name="section_latest">ÚLTIMAS ENTRADAS</string>
-    <string name="section_latest_sub">Actualizamos nuestras últimas publicaciones</string>
-    <string name="section_comments">COMENTARIOS RECIENTES</string>
-    <string name="section_comments_sub">Lo que dice la comunidad</string>
-    <string name="no_comments_yet">Aún no hay comentarios publicados.</string>
-    <string name="no_comments_count">Sin comentarios</string>
-    <string name="comments_count_format">%1$d comentarios</string>
-    <string name="one_comment">1 comentario</string>
-    <string name="section_categories">Categorías</string>
-    <string name="section_popular">Entradas Populares</string>
-    <string name="section_related">Entradas Relacionadas</string>
-    <string name="section_related_sub">Basadas en las etiquetas de esta entrada</string>
-    <string name="btn_back">Volver</string>
-    <string name="btn_share">Compartir</string>
-    <string name="btn_copy_link">Copiar enlace</string>
-    <string name="btn_open_browser">Abrir en web</string>
-    <string name="btn_translate_post">Ver traducido al inglés</string>
-    <string name="link_copied">Enlace copiado</string>
-    <string name="empty_posts">No se encontraron entradas para esta sección.</string>
-    <string name="error_loading_feed">No se pudo cargar el feed RSS.</string>
-    <string name="prev_page">Anterior</string>
-    <string name="next_page">Siguiente</string>
-    <string name="footer_about">Acerca de</string>
-    <string name="footer_privacy">Privacidad</string>
-    <string name="footer_web">Blog Web</string>
-    <string name="notif_channel_name">Nuevas publicaciones</string>
-    <string name="notif_channel_desc">Avisos cuando se publica una nueva entrada en Maganimedia</string>
-    <string name="notif_new_post_prefix">Nueva entrada en Maganimedia</string>
 </resources>

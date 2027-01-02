@@ -43,7 +43,7 @@
             android:layout_height="wrap_content"
             android:layout_below="@+id/noConnectionLogo"
             android:gravity="center"
-            android:text="No Internet Connection"
+            android:text="@string/no_internet_connection"
             android:textAlignment="center"
             android:textSize="26sp" />
 

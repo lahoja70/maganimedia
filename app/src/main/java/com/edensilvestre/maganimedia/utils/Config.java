@@ -11,9 +11,4 @@ public class Config {
     public static int SHOW_INTER_ON_CLICKS = 3;
 
     public static String ONESIGNAL_APP_ID = "a92c15c0-1702-4c4a-b6be-e78b5f9c703c";
-
-    // Blogger RSS/Atom feed endpoints (no Blogger API v3 required)
-    public static final String BLOG_BASE_URL = "https://maganimedia.blogspot.com";
-    public static final String RSS_POSTS_URL = BLOG_BASE_URL + "/feeds/posts/default";
-    public static final String RSS_COMMENTS_URL = BLOG_BASE_URL + "/feeds/comments/default?alt=rss&max-results=5";
 }
