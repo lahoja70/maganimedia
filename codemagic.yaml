@@ -17,17 +17,17 @@ workflows:
           set -e
           echo "$CM_KEYSTORE_BASE64" | base64 --decode > /tmp/maganimedia-app.keystore
           ls -lh /tmp/maganimedia-app.keystore
-      - name: Build Android Package (APK)
+      - name: Build Android BundleRelease (AAB)
         script: |
           set -e
           chmod +x gradlew
-          ./gradlew assembleRelease \
+          ./gradlew bundleRelease \
             -Pandroid.injected.signing.store.file=/tmp/maganimedia-app.keystore \
             -Pandroid.injected.signing.store.password="$CM_KEYSTORE_PASSWORD" \
             -Pandroid.injected.signing.key.alias="$CM_KEY_ALIAS" \
             -Pandroid.injected.signing.key.password="$CM_KEY_PASSWORD"
     artifacts:
-      - app/build/outputs/**/*.apk
+      - app/build/outputs/**/*.aab
       - app/build/outputs/**/mapping.txt
     publishing:
       email:
