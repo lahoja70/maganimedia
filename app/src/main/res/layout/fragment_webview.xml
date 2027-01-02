@@ -21,8 +21,8 @@
 
         <ImageView
             android:id="@+id/native_mm_logo"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
+            android:layout_width="61dp"
+            android:layout_height="61dp"
             android:background="@drawable/bg_mm_logo_frame"
             android:clickable="true"
             android:contentDescription="@string/app_name"
