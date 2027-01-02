@@ -24,8 +24,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -51,6 +53,7 @@ public class WebviewFragment extends Fragment implements MenuProvider {
     private ProgressBar progressBar;
     private MaterialButton btnRetry;
     private RelativeLayout relativeLayout;
+    private TextView navPillHome, navPillAnime, navPillManga, navPillNews, navPillContact;
 
     private boolean isPageLoaded = false;
 
@@ -100,6 +103,7 @@ public class WebviewFragment extends Fragment implements MenuProvider {
         webSettings.setSupportZoom(true);
         webSettings.setDefaultTextEncodingName("utf-8");
         webSettings.setLoadsImagesAutomatically(true);
+        webSettings.setCacheMode(WebSettings.LOAD_DEFAULT);
         webSettings.setMixedContentMode(WebSettings.MIXED_CONTENT_ALWAYS_ALLOW);
         webSettings.setMediaPlaybackRequiresUserGesture(false);
 
@@ -107,6 +111,33 @@ public class WebviewFragment extends Fragment implements MenuProvider {
 
         btnRetry.setOnClickListener(v -> loadUrlWithConnectionCheck());
 
+        ImageView nativeLogo = view.findViewById(R.id.native_mm_logo);
+        navPillHome = view.findViewById(R.id.nav_pill_home);
+        navPillAnime = view.findViewById(R.id.nav_pill_anime);
+        navPillManga = view.findViewById(R.id.nav_pill_manga);
+        navPillNews = view.findViewById(R.id.nav_pill_news);
+        navPillContact = view.findViewById(R.id.nav_pill_contact);
+
+        if (nativeLogo != null) {
+            nativeLogo.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/?m=0"));
+        }
+        if (navPillHome != null) {
+            navPillHome.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/?m=0"));
+        }
+        if (navPillAnime != null) {
+            navPillAnime.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/search/label/ANIME?m=0"));
+        }
+        if (navPillManga != null) {
+            navPillManga.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/search/label/Manga?m=0"));
+        }
+        if (navPillNews != null) {
+            navPillNews.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/search/label/News?m=0"));
+        }
+        if (navPillContact != null) {
+            navPillContact.setOnClickListener(v -> navigateToSection("https://maganimedia.blogspot.com/p/contact.html?m=0"));
+        }
+
+        updateActiveNavPill(URL);
         loadUrlWithConnectionCheck();
 
         return view;
@@ -119,6 +150,39 @@ public class WebviewFragment extends Fragment implements MenuProvider {
     public void goBack() {
         if (mwebView != null && mwebView.canGoBack()) {
             mwebView.goBack();
+        }
+    }
+
+    private void navigateToSection(String rawUrl) {
+        URL = rawUrl;
+        updateActiveNavPill(rawUrl);
+        loadUrlWithConnectionCheck();
+    }
+
+    private void updateActiveNavPill(String url) {
+        if (navPillHome == null || navPillAnime == null || navPillManga == null
+                || navPillNews == null || navPillContact == null) {
+            return;
+        }
+        int normal = R.drawable.bg_mm_nav_pill;
+        int active = R.drawable.bg_mm_nav_pill_active;
+        navPillHome.setBackgroundResource(normal);
+        navPillAnime.setBackgroundResource(normal);
+        navPillManga.setBackgroundResource(normal);
+        navPillNews.setBackgroundResource(normal);
+        navPillContact.setBackgroundResource(normal);
+
+        String lower = url == null ? "" : url.toLowerCase(java.util.Locale.ROOT);
+        if (lower.contains("/search/label/anime")) {
+            navPillAnime.setBackgroundResource(active);
+        } else if (lower.contains("/search/label/manga")) {
+            navPillManga.setBackgroundResource(active);
+        } else if (lower.contains("/search/label/news") || lower.contains("/search/label/noticias")) {
+            navPillNews.setBackgroundResource(active);
+        } else if (lower.contains("/p/contact")) {
+            navPillContact.setBackgroundResource(active);
+        } else {
+            navPillHome.setBackgroundResource(active);
         }
     }
 
@@ -228,6 +292,7 @@ public class WebviewFragment extends Fragment implements MenuProvider {
             if (relativeLayout != null) {
                 relativeLayout.setVisibility(View.GONE);
             }
+            updateActiveNavPill(url);
             if (getContext() != null) {
                 String lang = LocaleHelper.getActiveLanguage(requireContext());
                 view.evaluateJavascript(LocaleHelper.getHideTranslateBarJs(lang), null);
